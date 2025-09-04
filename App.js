@@ -1,8 +1,11 @@
-import React from 'react';
-import CounterApp from './CounterApp'
-import ColorChangerApp from './ColorChangerApp'
+import React from 'react'
+import ChatBox from './ChatBox'
 
-export default function App() {
-  //return <CounterApp/>
-  return <ColorChangerApp/>
+export default function App(){
+  return (
+    <>
+      <ChatBox/>
+    </>
+    
+    )
 }
