@@ -7,33 +7,39 @@ export default function ChatBubble({ text, isMe, avatar }) {
       style={{
         flexDirection: isMe ? "row-reverse" : "row",
         alignItems: "flex-end",
-        marginVertical: 5,
+        marginVertical: 6,
       }}
     >
       {/* Avatar */}
       <Image
         source={avatar}
         style={{
-          width: 40,
-          height: 40,
-          borderRadius: 20,
-          marginHorizontal: 5,
+          width: 45,
+          height: 45,
+          borderRadius: 22.5,
+          marginHorizontal: 6,
+          borderWidth: 1,
+          borderColor: "#7b2ff7",
         }}
       />
 
       {/* Message Bubble */}
       <View
         style={{
-          backgroundColor: isMe ? "#0078fe" : "#e5e5ea",
-          padding: 10,
-          borderRadius: 15,
+          backgroundColor: isMe ? "rgba(123,47,247,0.9)" : "rgba(30,30,60,0.9)",
+          paddingVertical: 10,
+          paddingHorizontal: 14,
+          borderRadius: 18,
           maxWidth: "70%",
           alignSelf: isMe ? "flex-end" : "flex-start",
-          borderTopRightRadius: isMe ? 0 : 15,
-          borderTopLeftRadius: isMe ? 15 : 0,
+          borderTopRightRadius: isMe ? 4 : 18,
+          borderTopLeftRadius: isMe ? 18 : 4,
+          shadowColor: "#7b2ff7",
+          shadowOpacity: 0.4,
+          shadowRadius: 6,
         }}
       >
-        <Text style={{ color: isMe ? "white" : "black" }}>{text}</Text>
+        <Text style={{ color: isMe ? "#fff" : "#f1f1f1", fontSize: 15 }}>{text}</Text>
       </View>
     </View>
   );

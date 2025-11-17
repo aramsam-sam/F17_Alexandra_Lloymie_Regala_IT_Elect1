@@ -43,7 +43,10 @@ export default function Login({ navigation }) {
   };
 
   return (
-    <LinearGradient colors={["#0f0c29", "#302b63", "#24243e"]} style={{ flex: 1 }}>
+    <LinearGradient
+      colors={["#1B0034", "#2E006A", "#0A0A1A"]}
+      style={{ flex: 1 }}
+    >
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -54,8 +57,12 @@ export default function Login({ navigation }) {
             source={require("../assets/linkify.png")}
             style={styles.logoImage}
           />
-          <Text style={styles.logo}>Linkify🌌</Text>
-          <Text style={styles.subtitle}>Welcome back, traveler!</Text>
+
+          {/* ✨ Galaxy Title */}
+          <Text style={styles.logo}>Linkify ✧</Text>
+          <Text style={styles.subtitle}>
+            Connecting stars, one message at a time
+          </Text>
 
           <TextInput
             style={styles.input}
@@ -81,7 +88,9 @@ export default function Login({ navigation }) {
           </TouchableOpacity>
 
           <TouchableOpacity onPress={() => navigation.navigate("Signup")}>
-            <Text style={styles.linkText}>Don’t have an account? Sign up</Text>
+            <Text style={styles.linkText}>
+              Don’t have an account? Sign up
+            </Text>
           </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -101,51 +110,56 @@ const styles = StyleSheet.create({
     width: 120,
     height: 120,
     borderRadius: 60,
-    marginBottom: 15,
+    marginBottom: 20,
+    borderWidth: 3,
+    borderColor: "rgba(140,80,255,0.7)",
   },
   logo: {
-    fontSize: 32,
-    fontWeight: "bold",
-    color: "#fff",
+    fontSize: 38,
+    fontWeight: "800",
+    color: "#EDE4FF",
     marginBottom: 5,
-    textShadowColor: "rgba(255,255,255,0.8)",
+    textShadowColor: "rgba(200,150,255,0.9)",
     textShadowOffset: { width: 0, height: 0 },
-    textShadowRadius: 8,
+    textShadowRadius: 12,
+    letterSpacing: 1,
   },
   subtitle: {
     fontSize: 16,
-    color: "#d1d1f2",
+    color: "#c9b8ff",
     marginBottom: 30,
+    textAlign: "center",
+    opacity: 0.9,
   },
   input: {
     width: "100%",
     borderWidth: 1,
-    borderColor: "#5a5a8c",
+    borderColor: "#7744FF",
     borderRadius: 10,
     paddingHorizontal: 15,
     paddingVertical: 10,
     marginBottom: 15,
-    backgroundColor: "rgba(255,255,255,0.1)",
+    backgroundColor: "rgba(255,255,255,0.06)",
     color: "#fff",
   },
   button: {
     width: "100%",
-    backgroundColor: "#7b2ff7",
+    backgroundColor: "#8A2BE2",
     borderRadius: 10,
     paddingVertical: 12,
     alignItems: "center",
     marginTop: 10,
-    shadowColor: "#fff",
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
+    shadowColor: "#C299FF",
+    shadowOpacity: 0.5,
+    shadowRadius: 12,
   },
   buttonText: {
     color: "#fff",
     fontWeight: "bold",
-    fontSize: 16,
+    fontSize: 17,
   },
   linkText: {
-    color: "#a6a6f8",
+    color: "#d2b8ff",
     marginTop: 20,
     fontSize: 14,
   },

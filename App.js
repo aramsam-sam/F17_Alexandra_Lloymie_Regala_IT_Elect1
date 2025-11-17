@@ -1,7 +1,6 @@
 import ChatBox from './ChatBox'
 import CommentSection from './CommentSection'
 import ChatScreen from './ChatScreen'
-import Database from './Database'
 
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";

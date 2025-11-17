@@ -6,9 +6,9 @@ import {
   TouchableOpacity,
   StyleSheet,
   Image,
+  ImageBackground,
   Alert,
 } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import db from "../database/dbSetup";
 
 export default function UserList({ navigation, route }) {
@@ -16,40 +16,41 @@ export default function UserList({ navigation, route }) {
   const [users, setUsers] = useState([]);
 
   const ensureDefaultUser = async () => {
-    const existing = await db.getAllAsync("SELECT * FROM users WHERE email = ?", [
-      "george@gmail.com",
-    ]);
+    const existing = await db.getAllAsync(
+      "SELECT * FROM users WHERE email = ?",
+      ["aki@gmail.com"]
+    );
     if (existing.length === 0) {
       await db.runAsync(
         "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
-        ["George Canopy", "george@gmail.com", "1234"]
+        ["Aki Marie", "aki@gmail.com", "1234"]
       );
     }
   };
 
-  // 🪐 Load user list with last messages
   const loadUsers = async () => {
     try {
       await ensureDefaultUser();
-
-      const result = await db.getAllAsync("SELECT * FROM users WHERE email != ?", [
-        user.email,
-      ]);
+      const result = await db.getAllAsync(
+        "SELECT * FROM users WHERE email != ?",
+        [user.email]
+      );
 
       const withLastMessage = await Promise.all(
         result.map(async (u) => {
           const lastMsg = await db.getAllAsync(
-            `SELECT text FROM messages
-             WHERE (sender = ? AND receiver = ?) OR (sender = ? AND receiver = ?)
+            `SELECT text FROM messages  
+             WHERE (sender = ? AND receiver = ?) OR (sender = ? AND receiver = ?)  
              ORDER BY id DESC LIMIT 1`,
             [user.email, u.email, u.email, user.email]
           );
           return {
             ...u,
-            lastMessage: lastMsg[0]?.text || "No messages yet 🌌",
+            lastMessage: lastMsg[0]?.text || "No messages yet",
           };
         })
       );
+
       setUsers(withLastMessage);
     } catch (e) {
       console.error("Error loading users:", e);
@@ -61,25 +62,16 @@ export default function UserList({ navigation, route }) {
     return unsubscribe;
   }, [navigation]);
 
-  // ☰ Header menu (Profile / Logout)
   useLayoutEffect(() => {
     navigation.setOptions({
-      headerTitle: "✨ Linkify Universe",
-      headerStyle: { backgroundColor: "#0f0c29" },
+      headerTitle: "Linkify ✧",
+      headerStyle: { backgroundColor: "#120033" },
       headerTintColor: "#fff",
       headerRight: () => (
         <TouchableOpacity
           onPress={() =>
             Alert.alert("Menu", "Choose an option", [
-              {
-                text: "Edit Profile",
-                onPress: () => navigation.navigate("Profile", { user }),
-              },
-              {
-                text: "Logout",
-                style: "destructive",
-                onPress: () => navigation.replace("Login"),
-              },
+              { text: "Edit Profile", onPress: () => navigation.navigate("Profile", { user }) },
               { text: "Cancel", style: "cancel" },
             ])
           }
@@ -91,8 +83,12 @@ export default function UserList({ navigation, route }) {
   }, [navigation]);
 
   return (
-    <LinearGradient colors={["#0f0c29", "#302b63", "#24243e"]} style={styles.container}>
-      <Text style={styles.header}>🌠 Connected Users</Text>
+    <ImageBackground
+      source={require("../assets/galaxy.png")} // <-- your galaxy image
+      style={styles.container}
+      resizeMode="fit"
+    >
+      <Text style={styles.header}>Connected Users</Text>
 
       <FlatList
         data={users}
@@ -103,7 +99,11 @@ export default function UserList({ navigation, route }) {
             onPress={() => navigation.navigate("Chat", { user, chatPartner: item })}
           >
             <Image
-              source={require("../assets/gege.jpeg")}
+              source={
+                item.profilePhoto
+                  ? { uri: item.profilePhoto }
+                  : require("../assets/me.jpeg")
+              }
               style={styles.avatar}
             />
             <View style={{ flex: 1 }}>
@@ -115,41 +115,41 @@ export default function UserList({ navigation, route }) {
           </TouchableOpacity>
         )}
         ListEmptyComponent={
-          <Text style={{ textAlign: "center", marginTop: 40, color: "#ddd" }}>
-            No other users yet 🌌
+          <Text style={{ textAlign: "center", marginTop: 40, color: "#d1d1f2" }}>
+            No other users yet
           </Text>
         }
       />
-    </LinearGradient>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 10 },
   header: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: "bold",
     color: "#fff",
     textAlign: "center",
     marginVertical: 10,
-    textShadowColor: "#a79fff",
-    textShadowRadius: 10,
+    textShadowColor: "#c178ff",
+    textShadowRadius: 12,
   },
   userRow: {
     flexDirection: "row",
     alignItems: "center",
     paddingVertical: 12,
     marginVertical: 6,
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
     backgroundColor: "rgba(255,255,255,0.08)",
-    borderRadius: 12,
+    borderRadius: 14,
     borderColor: "rgba(255,255,255,0.1)",
     borderWidth: 1,
-    shadowColor: "#a87fff",
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
+    shadowColor: "#b17fff",
+    shadowOpacity: 0.5,
+    shadowRadius: 12,
   },
-  avatar: { width: 55, height: 55, borderRadius: 27, marginRight: 12 },
+  avatar: { width: 60, height: 60, borderRadius: 30, marginRight: 14 },
   name: { fontSize: 17, fontWeight: "bold", color: "#fff" },
-  lastMsg: { color: "#d0c9ff", fontSize: 14, marginTop: 3 },
+  lastMsg: { color: "#d0c9ff", fontSize: 14, marginTop: 2 },
 });
